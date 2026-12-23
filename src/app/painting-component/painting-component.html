@@ -2,6 +2,10 @@
 
 <h2>Festmények</h2>
 
+<button (click)="showModal()" class="btn btn-primary">
+    Hozzáadás
+</button>
+
 <table class="table table-striped">
     <thead>
         <tr>
@@ -24,3 +28,89 @@
         }
     </tbody>
 </table>
+
+@if(isModalVisible) {
+<div class="modal dialog" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Hozzáadás</h5>
+
+                <button type="button"
+                        class="btn-close"
+                        aria-label="Close"
+                        (click)="hideModal()">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="paintingForm"
+                      (ngSubmit)="createPainting()"
+                      id="paintingForm">
+
+                    <div>
+                        <label for="title" class="form-label">
+                            Cím
+                        </label>
+                        <input type="text"
+                               formControlName="title"
+                               class="form-control"
+                               id="title">
+                    </div>
+
+                    <div>
+                        <label for="artist" class="form-label">
+                            Festő
+                        </label>
+                        <input type="text"
+                               formControlName="artist"
+                               class="form-control"
+                               id="artist">
+                    </div>
+
+                    <div>
+                        <label for="creation_year" class="form-label">
+                            Készítés éve
+                        </label>
+                        <input type="number"
+                               formControlName="creation_year"
+                               class="form-control"
+                               id="creation_year">
+                    </div>
+
+                    <div>
+                        <label for="medium" class="form-label">
+                            Technika
+                        </label>
+                        <input type="text"
+                               formControlName="medium"
+                               class="form-control"
+                               id="medium">
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        (click)="hideModal()">
+                    Bezárás
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        form="paintingForm">
+                    Mentés
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop fade show"></div>
+}

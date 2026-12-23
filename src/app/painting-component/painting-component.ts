@@ -1,19 +1,32 @@
 import { Component, inject, signal } from '@angular/core';
 import { PaintingService } from '../shared/painting-service';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule],
   selector: 'app-painting-component',
   styleUrl: './painting-component.css',
   templateUrl: './painting-component.html',
 })
 export class PaintingComponent {
+
   paintingService = inject(PaintingService);
+  builder = inject(FormBuilder);
+
   paintingList = signal<any[]>([]);
+  isModalVisible = false;
+
+  paintingForm = this.builder.group({
+    title: [''],
+    artist: [''],
+    creation_year: [''],
+    medium: ['']
+  });
 
   ngOnInit(){
     this.getPaintings();
   }
+
   getPaintings() {
     // throw new Error('Method not implemented.');
     this.paintingService.findAll().subscribe({
@@ -25,6 +38,32 @@ export class PaintingComponent {
         console.error(err);
       }
     });
+  }
+
+  createPainting() {
+    console.log(this.paintingForm.value);
+
+    this.paintingService.create(this.paintingForm.value).subscribe({
+      next: (res: any) => {
+        console.log(res);
+        this.hideModal();
+        this.getPaintings();
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+  }  
+
+  showModal() {
+    // console.log('Hozzáadás gomb megnyomva');
+    this.isModalVisible = true;
+    // console.log('isModalVisible:', this.isModalVisible);
+  }
+
+  hideModal() {
+    this.isModalVisible = false;
+    this.paintingForm.reset();
   }
 
 }
