@@ -1,3 +1,14 @@
+/*
+* File: app.config.ts
+* Author: Lovas Viktor
+* Copyright: 2026, Lovas Viktor
+* Group: Szoft II-E
+* Date: 2026-12-23
+* Github: https://github.com/LoViki/iie_festi.git
+* Licenc: MIT
+*/
+
+
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';

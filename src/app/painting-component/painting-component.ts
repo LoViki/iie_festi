@@ -1,3 +1,15 @@
+
+/*
+* File: painting-component.ts
+* Author: Lovas Viktor
+* Copyright: 2026, Lovas Viktor
+* Group: Szoft II-E
+* Date: 2026-12-23
+* Github: https://github.com/LoViki/iie_festi.git
+* Licenc: MIT
+*/
+
+
 import { Component, inject, signal } from '@angular/core';
 import { PaintingService } from '../shared/painting-service';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
